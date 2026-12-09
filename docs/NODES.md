@@ -28,6 +28,7 @@ doesn't need any of them — see [H3-STUDIO.md](H3-STUDIO.md) for the studio.
 | H3 Reference Isolate | `Nynxz/H3/Sampling` | Stops the reference prefix attending to the target |
 | H3 Decode Frames | `Nynxz/H3/Latent` | Decode selected frames |
 | H3 Latent Slice | `Nynxz/H3/Latent` | Slice a latent on the token axis |
+| H3 Refine Conditioning | `Nynxz/H3/Latent` | Reuse a conditioning on an upscaled latent |
 
 Assets and the canvas chain on one `h3_inputs` wire into H3 Encode, in any order. Unwired nodes
 fall back to H3's defaults.
@@ -369,3 +370,13 @@ gives eight consecutive frames; `count=6 stride=20` samples six points across a 
 `samples, start, count, audio` → `LATENT, latent_frames`
 
 Slice a latent on the token axis.
+
+### H3 Refine Conditioning
+
+`positive, samples` → `CONDITIONING`
+
+For a second sampler on an upscaled latent. Keyframe condition rows share the target's grid, so a
+conditioning made at the first pass's size no longer fits once the latent is upscaled, and a
+resized keyframe latent is not a clean latent: the model copies it into the anchored frame. So
+this drops the keyframe video latents, which the upscaled draft already carries. The prompt,
+references and audio guides pass through. When the latent was not resized nothing changes.

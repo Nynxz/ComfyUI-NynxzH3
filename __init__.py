@@ -29,6 +29,7 @@ from .nodes.h3.cache import H3BlockCache
 from .nodes.h3.decode import H3DecodeFrames
 from .nodes.h3.depthskip import H3DepthSkip
 from .nodes.h3.isolate import H3ReferenceIsolate
+from .nodes.h3.refine import H3RefineConditioning
 from .nodes.h3.rowchunk import H3RowChunk
 from .nodes.h3.schedule import H3DetailSchedule
 from .nodes.h3.scheduled import H3ScheduledSampler
@@ -79,6 +80,7 @@ NODES: list[type[io.ComfyNode]] = [
     # Latent — what comes back out.
     H3DecodeFrames,
     H3LatentSlice,
+    H3RefineConditioning,
     # Production — a film planned, blocked and rendered (ids kept from NynxzNodes: nynxz.*).
     NynxzH3StudioSetup,
     NynxzH3Studio,
